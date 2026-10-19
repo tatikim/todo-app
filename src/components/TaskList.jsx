@@ -1,25 +1,24 @@
 import Task from "./Task";
 
-export default function TaskList() {
+export default function TaskList(props) {
+  const tasks = props.tasks;
   return (
     <ul className="todo-list">
-      <Task 
-      status="completed"
-      description="Completed task" 
-      created={new Date()}
-     
-      />
-
-      <Task    
-      status="editing"
-      description="Editing task" 
-     created={new Date()}
-       />
-      <Task    
-      status="active"
-      description="Active task" 
-   created={new Date()}
-      />
+      {props.tasks.map((task) => {
+        return (
+          <Task
+            key={task.id}
+            id={task.id}
+            description={task.description}
+            created={task.created}
+            status={task.status}
+            onToggle={props.handleToggleTask}
+            onDelete={props.handleDeleteTask}
+            onEdit={props.handleEditTask}
+            onSave={props.handleSaveTask}
+          />
+        );
+      })}
     </ul>
   );
 }
