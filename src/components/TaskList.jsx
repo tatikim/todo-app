@@ -4,14 +4,14 @@ export default function TaskList(props) {
   const tasks = props.tasks;
   return (
     <ul className="todo-list">
-      {props.tasks.map((task) => {
+      {tasks.map((task) => {
         return (
           <Task
             key={task.id}
             id={task.id}
-            description={task.description}
+            title={task.title}
             created={task.created}
-            status={task.status}
+            completed={task.completed}
             onToggle={props.handleToggleTask}
             onDelete={props.handleDeleteTask}
             onEdit={props.handleEditTask}
@@ -22,3 +22,4 @@ export default function TaskList(props) {
     </ul>
   );
 }
+
