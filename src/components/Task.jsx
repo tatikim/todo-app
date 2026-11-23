@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { formatDistanceToNow } from "date-fns";
 export default function Task({
-  title  = "New Task",
+  title = "New Task",
   created = new Date(),
   completed = false,
   onToggle,
