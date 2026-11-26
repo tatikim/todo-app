@@ -52,7 +52,7 @@ function App() {
       title: newTask,
       created: new Date(),
     };
-    setTasks((prevTasks) => [...prevTasks, task]);
+    setTasks((prevTasks) => [task, ...prevTasks]);
   }
 
   function handleToggleTask(id) {
